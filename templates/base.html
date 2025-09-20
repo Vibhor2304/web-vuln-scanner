@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OWASP Mini Scanner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>🛡️ OWASP Mini Scanner</h1>
+    <p class="subtitle">Lightweight non-destructive scanner for headers, cookies, HTTPS, directory listing, XSS & SQLi signatures.</p>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <button id="themeToggle" class="theme-btn">🌙</button>
+    <p class="muted">Use only on authorized targets. Designed for education & safe testing.</p>
+  </footer>
+</body>
+</html>

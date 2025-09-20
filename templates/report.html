@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Scan Summary</h2>
+  <p><strong>Target:</strong> <a href="{{ results.summary.target }}" target="_blank">{{ results.summary.target }}</a></p>
+  <p><strong>Pages Scanned:</strong> {{ results.summary.pages_scanned }}</p>
+  <p><strong>Duration:</strong> {{ results.summary.elapsed_seconds }}s</p>
+
+  <div class="badges">
+    <span class="badge high">High {{ results.summary.counts.get('High', 0) }}</span>
+    <span class="badge med">Medium {{ results.summary.counts.get('Medium', 0) }}</span>
+    <span class="badge low">Low {{ results.summary.counts.get('Low', 0) }}</span>
+    <span class="badge info">Info {{ results.summary.counts.get('Info', 0) }}</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Findings</h2>
+  {% if results.issues %}
+    <ul class="issues">
+      {% for it in results.issues %}
+        <li class="issue {{ it.severity|lower }}">
+          <div class="title">{{ it.title }} <span class="sev">{{ it.severity }}</span></div>
+          <div class="url"><a href="{{ it.url }}" target="_blank">{{ it.url }}</a></div>
+          {% if it.evidence %}<pre>{{ it.evidence }}</pre>{% endif %}
+          {% if it.recommendation %}<p><strong>Recommendation:</strong> {{ it.recommendation }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">✅ No issues detected with the selected checks.</p>
+  {% endif %}
+</div>
+{% endblock %}

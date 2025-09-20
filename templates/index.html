@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card form-card">
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="POST" action="{{ url_for('scan') }}">
+    <div class="field">
+      <label>Target URL</label>
+      <input type="text" name="target" placeholder="https://example.com" required />
+    </div>
+
+    <div class="field">
+      <label>Max pages to crawl</label>
+      <input type="number" name="max_pages" min="1" max="50" value="5" />
+    </div>
+
+    <fieldset class="checks">
+      <legend>Checks to perform</legend>
+      <div class="checks-list">
+        <label class="option"><input type="checkbox" name="check_headers" checked><span>Security headers</span></label>
+        <label class="option"><input type="checkbox" name="check_cookies" checked><span>Cookie flags</span></label>
+        <label class="option"><input type="checkbox" name="check_https" checked><span>HTTPS enforcement</span></label>
+        <label class="option"><input type="checkbox" name="check_dir" checked><span>Directory listing</span></label>
+        <label class="option"><input type="checkbox" name="test_xss" checked><span>Reflected XSS (non-destructive)</span></label>
+        <label class="option"><input type="checkbox" name="test_sqli" checked><span>SQLi errors (non-destructive)</span></label>
+      </div>
+    </fieldset>
+
+    <button class="primary" type="submit">🚀 Start Scan</button>
+  </form>
+</div>
+{% endblock %}
